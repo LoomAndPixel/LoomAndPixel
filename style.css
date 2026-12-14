@@ -399,7 +399,8 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 .project-gallery .still-wide { grid-column: 1 / -1; aspect-ratio: auto; height: auto; }
 .project-gallery-single { grid-template-columns: 1fr; }
 .project-gallery-single img { aspect-ratio: auto; height: auto; }
-.project-gallery img { cursor: zoom-in; }
+.project-gallery { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.project-gallery img { cursor: zoom-in; -webkit-user-drag: none; }
 
 /* stills viewer (main.js): one still at a time, as large as the screen allows */
 .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 8, 9, 0.98); color: var(--fg); }
