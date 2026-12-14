@@ -234,7 +234,7 @@ if (backToTop) {
 // ==========================================================================
 // STILLS VIEWER: a project still opens full screen on click (or Enter).
 // Arrows, arrow keys and swipes step through the set; Esc, the close button
-// or a click on the dark area closes it.
+// or a click on the still or the dark area closes it.
 // ==========================================================================
 (function () {
   const stills = [...document.querySelectorAll('.project-gallery img')];
@@ -273,7 +273,7 @@ if (backToTop) {
   box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
   box.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
   box.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
-  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('click', (e) => { if (e.target === box || e.target === big) box.close(); });
   box.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') show(index - 1);
     if (e.key === 'ArrowRight') show(index + 1);
