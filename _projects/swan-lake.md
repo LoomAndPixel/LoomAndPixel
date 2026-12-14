@@ -34,3 +34,5 @@ description: "A reimagined production of Swan Lake with interactive digital back
 A reimagined production of Swan Lake with interactive digital backgrounds that responded in real time to the performance.
 
 Built in Unreal Engine, the virtual production setup let a VJ control and time scene transitions live with the dancers on stage.
+
+The production premiered on July 5, 2025 at the [Green Theater in Chișinău](https://iticket.md/en/event/o-seara-in-parc){:target="_blank" rel="noopener"}, the ballet's first open-air staging in the city. More than 5,000 people watched the scenes play across a 180 square meter LED wall, the largest the venue had ever hosted. In June 2026 the same real-time graphics traveled to [Teatrul de Vară in Bucharest's Herăstrău Park](https://iticket.ro/en/event/o-seara-in-parc-lacul-lebedelor){:target="_blank" rel="noopener"} for a second open-air performance, again with the orchestra of the Maria Bieșu National Opera and Ballet Theater playing live.
