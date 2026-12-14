@@ -26,6 +26,9 @@ images:
   - "https://cdna.artstation.com/p/assets/images/images/084/091/930/large/kurt-bernardin-bluering-thumbnail.jpg?1737527100"
 description: "A series of shots featuring the Blue Ring satellite, showcasing Blue Origin’s orbital mobility platform and its versatility. The project coincided with…"
 ---
-A series of shots featuring the Blue Ring satellite, showcasing Blue Origin’s orbital mobility platform and its versatility. The project coincided with the inaugural launch of New Glenn on January 16, 2025, where Blue Ring demonstrated the potential of pairing advanced payloads with a new launch vehicle.
+
+Blue Ring is Blue Origin’s spacecraft platform for hosting, moving, and refueling payloads in orbit, from medium Earth orbit out to cislunar space. This series of shots presents the platform and its versatility.
+
+The project coincided with the first flight of New Glenn on January 16, 2025. That mission carried the Blue Ring Pathfinder, a flight computer, communications array, and power system mounted to the rocket’s second stage. It reached orbit and sent data back to the ground, the first test in space of the systems Blue Ring is built around.
 
 The work covered compositing, lighting, and rendering of every shot, plus look development, texturing, shading, rigging, and UVs for all assets.
