@@ -399,6 +399,25 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 .project-gallery .still-wide { grid-column: 1 / -1; aspect-ratio: auto; height: auto; }
 .project-gallery-single { grid-template-columns: 1fr; }
 .project-gallery-single img { aspect-ratio: auto; height: auto; }
+.project-gallery img { cursor: zoom-in; }
+
+/* stills viewer (main.js): one still at a time, as large as the screen allows */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(8, 8, 9, 0.98); color: var(--fg); }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: transparent; }
+html:has(.lightbox[open]) { overflow: hidden; }
+.lightbox img { max-width: calc(100vw - 160px); max-height: calc(100dvh - 80px); width: auto; height: auto; object-fit: contain; }
+.lightbox { outline: none; }
+.lightbox button { position: fixed; display: flex; background: none; border: 0; padding: 14px; color: var(--fg); cursor: pointer; opacity: 0.7; transition: opacity 0.2s, color 0.2s; }
+.lightbox button:hover, .lightbox button:focus-visible { opacity: 1; color: var(--accent); }
+.lightbox-close { top: 12px; right: 12px; }
+.lightbox-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox-single .lightbox-prev, .lightbox-single .lightbox-next { display: none; }
+@media (max-width: 760px) {
+    .lightbox img { max-width: 100vw; max-height: calc(100dvh - 120px); }
+    .lightbox-prev, .lightbox-next { top: auto; bottom: 16px; transform: none; }
+}
 /* media runs wide like the home work grid, capped at 2400px for ultrawide screens; each video also stays
    within 82% of the screen height (as the lead does) so it never runs taller than the screen */
 @media (min-width: 761px) {

@@ -230,3 +230,61 @@ if (backToTop) {
     loops.forEach((v) => io.observe(v));
   }
 })();
+
+// ==========================================================================
+// STILLS VIEWER: a project still opens full screen on click (or Enter).
+// Arrows, arrow keys and swipes step through the set; Esc, the close button
+// or a click on the dark area closes it.
+// ==========================================================================
+(function () {
+  const stills = [...document.querySelectorAll('.project-gallery img')];
+  if (!stills.length) return;
+
+  const box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.setAttribute('aria-label', 'Still viewer');
+  box.innerHTML =
+    '<img alt="">' +
+    '<button class="lightbox-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
+    '<button class="lightbox-prev" type="button" aria-label="Previous still"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
+    '<button class="lightbox-next" type="button" aria-label="Next still"><svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>';
+  document.body.appendChild(box);
+  if (stills.length < 2) box.classList.add('lightbox-single');
+
+  const big = box.querySelector('img');
+  let index = 0;
+  const show = (n) => {
+    index = (n + stills.length) % stills.length;
+    big.src = stills[index].currentSrc || stills[index].src;
+    big.alt = stills[index].alt;
+  };
+  box.tabIndex = -1;
+  const open = (n) => { show(n); box.showModal(); box.focus(); };
+
+  stills.forEach((img, n) => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.addEventListener('click', () => open(n));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n); }
+    });
+  });
+
+  box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
+  box.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
+  box.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
+  box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  let startX = null;
+  box.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50 && stills.length > 1) show(index + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+})();
