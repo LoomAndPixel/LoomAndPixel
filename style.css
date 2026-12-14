@@ -383,8 +383,10 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 .video-frame { position: relative; aspect-ratio: var(--ratio, 16 / 9); background: var(--panel); }
 .video-frame { overflow: hidden; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-/* a video with its own ratio (an odd export size) is scaled 1% and clipped, hiding the edge rows such exports carry */
-.video-trim iframe { transform: scale(1.01); }
+/* every player is scaled 1% and clipped: some exports carry a white edge row or column, and the player's own
+   page can show as a hairline when the frame lands on a fractional pixel */
+.video-frame iframe, .project-lead iframe { transform: scale(1.01); }
+.project-lead { overflow: hidden; }
 .video figcaption { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
 /* stills sit in a collage: columns keep each picture's own shape, nothing is cropped */

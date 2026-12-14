@@ -40,7 +40,7 @@ layout: default
     <section class="project-videos wrap" aria-label="More videos">
         {% for v in page.videos offset: 1 %}
         <figure class="video"{% if v.ratio %} style="--ratio: {{ v.ratio }}"{% endif %}>
-            <div class="video-frame{% if v.ratio %} video-trim{% endif %}">
+            <div class="video-frame">
                 <iframe src="{{ v.src }}" title="{{ v.caption | escape }}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
             <figcaption>{{ v.caption }}</figcaption>
