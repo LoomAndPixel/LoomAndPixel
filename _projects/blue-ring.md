@@ -27,7 +27,7 @@ images:
 description: "A series of shots featuring the Blue Ring satellite, showcasing Blue Origin’s orbital mobility platform and its versatility. The project coincided with…"
 ---
 
-Blue Ring is Blue Origin’s spacecraft platform for hosting, moving, and refueling payloads in orbit, from medium Earth orbit out to cislunar space. This series of shots presents the platform and its versatility.
+[Blue Ring](https://www.blueorigin.com/blue-ring){:target="_blank" rel="noopener"} is Blue Origin’s spacecraft platform for hosting, moving, and refueling payloads, from Earth orbit to the Moon and Mars. This series of shots presents the platform and its versatility.
 
 The project coincided with the first flight of New Glenn on January 16, 2025. That mission carried the Blue Ring Pathfinder, a flight computer, communications array, and power system mounted to the rocket’s second stage. It reached orbit and sent data back to the ground, the first test in space of the systems Blue Ring is built around.
 
