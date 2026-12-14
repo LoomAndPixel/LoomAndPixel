@@ -1,6 +1,8 @@
 ---
 title: "Swan Lake Ballet"
 client: "iTicket"
+client_label: "Organizer"
+partner: "Bully!"
 meta: "iTicket · Real-time stage visuals"
 order: 4
 cover: /assets/work/swan-lake.webp
