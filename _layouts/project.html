@@ -48,10 +48,26 @@ layout: default
     </section>
     {% endif %}
 
+    {% comment %}
+      stills: a 4-column grid in which some take a double tile (2x2). The double count is the still count mod 4,
+      which always fills the last row. Doubles are spread out and alternate left and right. An image given as
+      { src: ..., wide: true } (a panorama) runs full width at its own shape after the grid.
+    {% endcomment %}
     {% if page.images and page.images.size > 0 %}
-    <section class="project-gallery wrap{% if page.images.size == 1 %} project-gallery-single{% endif %}" aria-label="Stills">
-        {% for src in page.images %}
+    {% assign stills = "" | split: "" %}{% assign wides = "" | split: "" %}
+    {% for item in page.images %}{% if item.wide %}{% assign wides = wides | push: item.src %}{% else %}{% assign stills = stills | push: item %}{% endif %}{% endfor %}
+    {% assign n = stills.size %}{% assign doubles = n | modulo: 4 %}{% assign k = 0 %}
+    <section class="project-gallery wrap{% if n == 1 %} project-gallery-single{% endif %}" aria-label="Stills"{% if page.stills_ratio %} style="--still-ratio: {{ page.stills_ratio }}"{% endif %}>
+        {% for src in stills %}
+        {% assign i = forloop.index0 %}{% assign slot = i | times: doubles | modulo: n %}
+        {% if n > 1 and doubles > 0 and slot < doubles %}{% assign side = k | modulo: 2 %}{% assign k = k | plus: 1 %}
+        <img class="still-double{% if side == 1 %} still-right{% endif %}" src="{{ src }}" alt="{{ page.title | escape }}, still {{ forloop.index }}" loading="lazy">
+        {% else %}
         <img src="{{ src }}" alt="{{ page.title | escape }}, still {{ forloop.index }}" loading="lazy">
+        {% endif %}
+        {% endfor %}
+        {% for src in wides %}
+        <img class="still-wide" src="{{ src }}" alt="{{ page.title | escape }}, panorama" loading="lazy">
         {% endfor %}
     </section>
     {% endif %}

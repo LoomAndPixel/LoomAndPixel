@@ -17,6 +17,7 @@ videos:
     ratio: "1920 / 1013"
   - src: "https://www.youtube-nocookie.com/embed/dZq3KX98_ks?feature=oembed&rel=0"
     caption: "The full ballet at the Green Theater"
+stills_ratio: "3 / 2"
 images:
   - "https://cdna.artstation.com/p/assets/images/images/092/621/054/large/kurt-bernardin-lacul-lebedelor-157.webp?1760164697"
   - "https://cdna.artstation.com/p/assets/images/images/092/621/040/large/kurt-bernardin-lacul-lebedelor-068.webp?1760164665"

@@ -362,7 +362,8 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 /* the first video opens the page edge to edge, as tall as the screen allows */
 /* always exactly 16:9, so a player's poster (the Shapes title card) is never cropped; on a short, wide screen it
    narrows with dark bars either side instead of cutting the picture */
-.project-lead { position: relative; width: min(100%, calc(82svh * 16 / 9)); aspect-ratio: 16 / 9; margin: 0 auto; background: #000 center / cover no-repeat; }
+.project-lead { position: relative; width: var(--media-w); aspect-ratio: 16 / 9; margin: 0 auto; background: #000 center / cover no-repeat; }
+.project { --media-w: min(100%, 82svh * 16 / 9); }
 .project-lead iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .project-lead-still { width: min(100%, calc(70svh * 16 / 9)); }
 .project-lead-caption { margin: 14px auto 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
@@ -378,16 +379,23 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 .video figcaption { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
 /* stills sit in a collage: columns keep each picture's own shape, nothing is cropped */
-.project-gallery { columns: 3; column-gap: 16px; padding-bottom: 72px; }
-.project-gallery img { display: block; width: 100%; height: auto; margin-bottom: 16px; break-inside: avoid; background: var(--panel); }
-.project-gallery-single { columns: 1; }
+/* stills: a grid of even tiles with a few double tiles (picked in project.html so every row is full);
+   tiles share one shape (16:9, or the project's stills_ratio) and crop to it; panoramas run full width uncropped */
+.project-gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 16px; padding-bottom: 72px; }
+.project-gallery img { display: block; width: 100%; height: 100%; aspect-ratio: var(--still-ratio, 16 / 9); object-fit: cover; background: var(--panel); }
+.project-gallery .still-double { grid-column: 1 / span 2; grid-row: span 2; aspect-ratio: auto; }
+.project-gallery .still-right { grid-column: 3 / span 2; }
+.project-gallery .still-wide { grid-column: 1 / -1; aspect-ratio: auto; height: auto; }
+.project-gallery-single { grid-template-columns: 1fr; }
+.project-gallery-single img { aspect-ratio: auto; height: auto; }
 /* media runs wide like the home work grid, capped at 2400px for ultrawide screens; each video also stays
    within 82% of the screen height (as the lead does) so it never runs taller than the screen */
 @media (min-width: 761px) {
-    .project-videos.wrap, .project-gallery.wrap { max-width: 2400px; padding-left: clamp(16px, 2.2vw, 40px); padding-right: clamp(16px, 2.2vw, 40px); }
-    .project-videos .video { width: min(100%, calc(82svh * var(--ratio, 16 / 9))); margin: 0 auto; }
+    .project-gallery.wrap { max-width: 2400px; padding-left: clamp(16px, 2.2vw, 40px); padding-right: clamp(16px, 2.2vw, 40px); }
+    .project-videos.wrap { max-width: none; padding-left: 0; padding-right: 0; }
+    .project-videos .video { width: var(--media-w); margin: 0 auto; }
+    .project { --media-w: min(100% - 2 * clamp(16px, 2.2vw, 40px), 2400px - 2 * clamp(16px, 2.2vw, 40px), 82svh * 16 / 9); }
 }
-@media (min-width: 1800px) { .project-gallery { columns: 4; } .project-gallery-single { columns: 1; } }
 
 .project-foot {
     display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
@@ -468,8 +476,11 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
     .disciplines { grid-template-columns: 1fr; }
     .disciplines li { font-size: 21px; padding: 20px 0; }
 
-    .project-gallery { columns: 2; column-gap: 10px; }
-    .project-gallery img { margin-bottom: 10px; }
+    .project-gallery { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .project-gallery .still-double, .project-gallery .still-right { grid-column: 1 / -1; }
+    .project-gallery-single { grid-template-columns: 1fr; }
+    .project-videos.wrap { padding-left: 0; padding-right: 0; }
+    .video figcaption { padding: 0 var(--gutter); }
     .project-foot { flex-direction: column; align-items: flex-start; }
     .next-project { text-align: left; }
 

@@ -21,7 +21,8 @@ images:
   - "https://cdnb.artstation.com/p/assets/images/images/075/741/271/large/kurt-bernardin-shapes-sh-530-compositing1-v0001-rgb-1373.jpg?1715298392"
   - "https://cdna.artstation.com/p/assets/images/images/075/741/272/large/kurt-bernardin-shapes-sh-660-compositing1-v0001-rgb-2010.jpg?1715298400"
   - "https://cdnb.artstation.com/p/assets/images/images/080/333/951/large/kurt-bernardin-shapes-01-x.jpg?1727289155"
-  - "https://cdna.artstation.com/p/assets/images/images/080/755/030/large/kurt-bernardin-shapes-credits.jpg?1728422592"
+  - src: "https://cdna.artstation.com/p/assets/images/images/080/755/030/large/kurt-bernardin-shapes-credits.jpg?1728422592"
+    wide: true
 description: "SHAPES is a three-minute animated film about a determined cylinder who dares to think beyond the box, literally. With the support of her fellow uniquely…"
 ---
 SHAPES is a three-minute animated film about a determined cylinder who dares to think beyond the box, literally. With the support of her fellow uniquely shaped friends, she finds the courage to break free from the monotony of square ideas.
