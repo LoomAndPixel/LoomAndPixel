@@ -24,9 +24,8 @@ images:
   - "https://cdnb.artstation.com/p/assets/images/images/084/091/685/large/kurt-bernardin-bluering-reveal-060-compositing1-v0006-rgb-1001-1920.jpg?1737526263"
   - "https://cdna.artstation.com/p/assets/images/images/084/091/686/large/kurt-bernardin-bluering-reveal-070-compositing1-v0005-rgb-1101-1920.jpg?1737526268"
   - "https://cdna.artstation.com/p/assets/images/images/084/091/930/large/kurt-bernardin-bluering-thumbnail.jpg?1737527100"
-description: "A series of shots featuring the Blue Ring satellite, showcasing Blue Origin’s orbital mobility platform and its versatility. The project coincided with…"
+description: "Blue Ring is Blue Origin’s spacecraft platform for hosting, moving, and refueling payloads, from Earth orbit to the Moon and Mars. This series of shots…"
 ---
-
 [Blue Ring](https://www.blueorigin.com/blue-ring){:target="_blank" rel="noopener"} is Blue Origin’s spacecraft platform for hosting, moving, and refueling payloads, from Earth orbit to the Moon and Mars. This series of shots presents the platform and its versatility.
 
 The project coincided with the first flight of New Glenn on January 16, 2025. That mission carried the Blue Ring Pathfinder, a flight computer, communications array, and power system mounted to the rocket’s second stage. It reached orbit and sent data back to the ground, the first test in space of the systems Blue Ring is built around.
