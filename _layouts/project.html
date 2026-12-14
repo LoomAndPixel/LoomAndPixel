@@ -38,7 +38,7 @@ layout: default
     {% if page.videos and page.videos.size > 1 %}
     <section class="project-videos wrap" aria-label="More videos">
         {% for v in page.videos offset: 1 %}
-        <figure class="video">
+        <figure class="video"{% if v.ratio %} style="--ratio: {{ v.ratio }}"{% endif %}>
             <div class="video-frame">
                 <iframe src="{{ v.src }}" title="{{ v.caption | escape }}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
@@ -49,7 +49,7 @@ layout: default
     {% endif %}
 
     {% if page.images and page.images.size > 0 %}
-    <section class="project-gallery wrap" aria-label="Stills">
+    <section class="project-gallery wrap{% if page.images.size == 1 %} project-gallery-single{% endif %}" aria-label="Stills">
         {% for src in page.images %}
         <img src="{{ src }}" alt="{{ page.title | escape }}, still {{ forloop.index }}" loading="lazy">
         {% endfor %}

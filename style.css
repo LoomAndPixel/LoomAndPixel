@@ -373,19 +373,21 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 
 .project-videos { display: flex; flex-direction: column; gap: 56px; padding-bottom: 72px; }
 .video { margin: 0; display: flex; flex-direction: column; gap: 14px; }
-.video-frame { position: relative; aspect-ratio: 16 / 9; background: var(--panel); }
+.video-frame { position: relative; aspect-ratio: var(--ratio, 16 / 9); background: var(--panel); }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video figcaption { font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 
-.project-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 72px; }
-.project-gallery img { width: 100%; height: auto; background: var(--panel); }
-.project-gallery img:first-child { grid-column: 1 / -1; }
+/* stills sit in a collage: columns keep each picture's own shape, nothing is cropped */
+.project-gallery { columns: 3; column-gap: 16px; padding-bottom: 72px; }
+.project-gallery img { display: block; width: 100%; height: auto; margin-bottom: 16px; break-inside: avoid; background: var(--panel); }
+.project-gallery-single { columns: 1; }
 /* media runs wide like the home work grid, capped at 2400px for ultrawide screens; each video also stays
    within 82% of the screen height (as the lead does) so it never runs taller than the screen */
 @media (min-width: 761px) {
     .project-videos.wrap, .project-gallery.wrap { max-width: 2400px; padding-left: clamp(16px, 2.2vw, 40px); padding-right: clamp(16px, 2.2vw, 40px); }
-    .project-videos .video { width: min(100%, calc(82svh * 16 / 9)); margin: 0 auto; }
+    .project-videos .video { width: min(100%, calc(82svh * var(--ratio, 16 / 9))); margin: 0 auto; }
 }
+@media (min-width: 1800px) { .project-gallery { columns: 4; } .project-gallery-single { columns: 1; } }
 
 .project-foot {
     display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
@@ -466,7 +468,8 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
     .disciplines { grid-template-columns: 1fr; }
     .disciplines li { font-size: 21px; padding: 20px 0; }
 
-    .project-gallery { grid-template-columns: 1fr; }
+    .project-gallery { columns: 2; column-gap: 10px; }
+    .project-gallery img { margin-bottom: 10px; }
     .project-foot { flex-direction: column; align-items: flex-start; }
     .next-project { text-align: left; }
 

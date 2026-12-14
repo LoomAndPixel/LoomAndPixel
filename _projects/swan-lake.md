@@ -14,6 +14,7 @@ videos:
     caption: "Performance showreel"
   - src: "https://player.vimeo.com/video/1119830367?app_id=122963&dnt=1"
     caption: "Swan Lake prequel"
+    ratio: "1920 / 1013"
   - src: "https://www.youtube-nocookie.com/embed/dZq3KX98_ks?feature=oembed&rel=0"
     caption: "The full ballet at the Green Theater"
 images:
