@@ -380,6 +380,12 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 .project-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-bottom: 72px; }
 .project-gallery img { width: 100%; height: auto; background: var(--panel); }
 .project-gallery img:first-child { grid-column: 1 / -1; }
+/* media runs wide like the home work grid, capped at 2400px for ultrawide screens; each video also stays
+   within 82% of the screen height (as the lead does) so it never runs taller than the screen */
+@media (min-width: 761px) {
+    .project-videos.wrap, .project-gallery.wrap { max-width: 2400px; padding-left: clamp(16px, 2.2vw, 40px); padding-right: clamp(16px, 2.2vw, 40px); }
+    .project-videos .video { width: min(100%, calc(82svh * 16 / 9)); margin: 0 auto; }
+}
 
 .project-foot {
     display: flex; align-items: flex-end; justify-content: space-between; gap: 40px;
