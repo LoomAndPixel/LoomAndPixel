@@ -3,7 +3,7 @@ title: "Corvette Interactive Showcase"
 client: "Chevrolet"
 meta: "Chevrolet · Interactive 3D"
 order: 2
-cover: /assets/work/corvette.webp
+cover: /assets/work/corvette-ignition.webp
 loop: /assets/video/corvette.mp4
 share_image: /assets/work/corvette-share.jpg
 artstation: https://www.kurtbernardin.com/projects/V2PPPR
