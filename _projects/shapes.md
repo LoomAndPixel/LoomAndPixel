@@ -1,6 +1,7 @@
 ---
 title: "Shapes"
 client: "Animated short film"
+client_label: "Format"
 meta: "Animated short · CG supervision"
 order: 1
 cover: /assets/work/shapes.webp
