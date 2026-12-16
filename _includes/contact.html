@@ -1,1 +1,9 @@
-{% include contact-block.html tag="h2" %}
+{% assign tag = include.tag | default: "h2" %}
+<section class="section wrap contact" id="contact">
+    <div class="contact-info">
+        <{{ tag }} class="contact-title">Building something bold?</{{ tag }}>
+        <p class="contact-lead"><span>Have a project in mind or a collaboration to discuss?</span> <span>Reach out and let's make something compelling.</span></p>
+        <a href="mailto:Hello@LoomAndPixel.com?subject=Inquiry" class="contact-email">Hello@LoomAndPixel.com</a>
+    </div>
+    {% include contact-form.html %}
+</section>
