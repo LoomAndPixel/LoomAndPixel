@@ -1,0 +1,29 @@
+{% comment %} The contact section, shared by the Contact page and the bottom of the home and Work pages so they always match. include.tag is h1 on the Contact page, h2 elsewhere. {% endcomment %}
+{% assign tag = include.tag | default: "h2" %}
+<section class="page-head wrap"{% if tag == "h2" %} id="contact"{% endif %}>
+    {% if tag == "h1" %}<p class="label">Contact</p>{% endif %}
+    <{{ tag }} class="page-title">Building something bold?</{{ tag }}>
+    <p class="page-lead"><span>Have a project in mind or a collaboration to discuss?</span> <span>Reach out and let's make something compelling.</span></p>
+</section>
+
+<section class="section wrap section-tight contact contact-page">
+    <div class="contact-info">
+        <div class="contact-detail">
+            <p class="label">Email</p>
+            <a href="mailto:Hello@LoomAndPixel.com?subject=Inquiry" class="contact-email">Hello@LoomAndPixel.com</a>
+        </div>
+        <div class="contact-detail">
+            <p class="label">Studio</p>
+            <p class="contact-lead">Los Angeles, California</p>
+        </div>
+        <div class="contact-detail">
+            <p class="label">Elsewhere</p>
+            <a class="text-link" href="https://www.linkedin.com/company/loomandpixel" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+        <div class="contact-detail">
+            <p class="label">Artists</p>
+            <p class="contact-lead">Freelance artists, see <a href="/collaborate/">Collaborate</a>.</p>
+        </div>
+    </div>
+    {% include contact-form.html %}
+</section>

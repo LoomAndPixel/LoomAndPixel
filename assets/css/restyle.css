@@ -158,12 +158,9 @@ main .contact-page{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp
 .rise.in{opacity:1;translate:0 0}
 
 /* ---------- contact block (home, /work/) and footer ---------- */
-.contact{max-width:1480px;margin-inline:auto;padding:clamp(56px,6vw,104px) var(--edge) clamp(64px,7vw,120px);background:none;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(48px,6vw,112px)}
-main .contact.wrap{max-width:1480px;margin-inline:auto}
-.contact .label{color:var(--accent);font-size:17px}
-.contact-title{font-weight:500;font-size:clamp(44px,6vw,104px);line-height:1;letter-spacing:-.025em}
+.site-footer{padding-left:var(--edge);padding-right:var(--edge);max-width:2200px;margin-inline:auto}
+
+/* the contact section is one include (contact-block.html) used on the Contact page and the home page: same look on both */
 .contact-lead{font-size:clamp(18px,1.4vw,22px);color:var(--soft);max-width:none}
 .contact-lead span,.page-lead span{display:block;text-wrap:balance}
-.contact-page{padding-top:8px}
-@media (max-width:1100px){.contact{grid-template-columns:1fr}}
-.site-footer{padding-left:var(--edge);padding-right:var(--edge);max-width:2200px;margin-inline:auto}
+.home .page-head .label,.home .contact-page .label{color:var(--accent)}

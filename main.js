@@ -303,7 +303,7 @@ if (backToTop) {
       rise.unobserve(e.target);
     });
   }, { threshold: 0.08 });
-  document.querySelectorAll('.piece, .statement p, .caps > div, .clients, .home .contact').forEach((el) => {
+  document.querySelectorAll('.piece, .statement p, .caps > div, .clients, .home .contact-page').forEach((el) => {
     el.classList.add('rise');
     rise.observe(el);
   });
