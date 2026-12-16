@@ -3,7 +3,22 @@
     <div class="contact-info">
         <{{ tag }} class="contact-title">Building something bold?</{{ tag }}>
         <p class="contact-lead"><span>Have a project in mind or a collaboration to discuss?</span> <span>Reach out and let's make something compelling.</span></p>
-        <a href="mailto:Hello@LoomAndPixel.com?subject=Inquiry" class="contact-email">Hello@LoomAndPixel.com</a>
+        <div class="contact-detail">
+            <p class="label">Email</p>
+            <a href="mailto:Hello@LoomAndPixel.com?subject=Inquiry" class="contact-email">Hello@LoomAndPixel.com</a>
+        </div>
+        <div class="contact-detail">
+            <p class="label">Studio</p>
+            <p class="contact-lead">Los Angeles, California</p>
+        </div>
+        <div class="contact-detail">
+            <p class="label">Elsewhere</p>
+            <a class="text-link" href="https://www.linkedin.com/company/loomandpixel" target="_blank" rel="noopener">LinkedIn →</a>
+        </div>
+        <div class="contact-detail">
+            <p class="label">Artists</p>
+            <p class="contact-lead">Freelance artists, see <a href="/collaborate/">Collaborate</a>.</p>
+        </div>
     </div>
     {% include contact-form.html %}
 </section>
