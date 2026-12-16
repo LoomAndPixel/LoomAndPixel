@@ -185,6 +185,11 @@ if (backToTop) {
       if (entry.isIntersecting && !userPaused) hero.play().catch(() => {});
       else hero.pause();
     }).observe(hero);
+    // Phones can refuse the first play() (Low Power Mode, slow load): retry once the file is ready and on the first touch.
+    hero.addEventListener('canplay', () => { if (!userPaused && hero.paused) hero.play().catch(() => {}); });
+    ['touchstart', 'scroll'].forEach((t) => addEventListener(t, () => {
+      if (!userPaused && hero.paused) hero.play().catch(() => {});
+    }, { once: true, passive: true }));
     if (pauseBtn) {
       pauseBtn.hidden = false;
       pauseBtn.addEventListener('click', () => {
