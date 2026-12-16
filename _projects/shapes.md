@@ -8,7 +8,7 @@ cover: /assets/work/shapes.webp
 loop: /assets/video/shapes.mp4
 share_image: /assets/work/shapes-share.jpg
 artstation: https://www.kurtbernardin.com/projects/LRqRXP
-role: ["CG supervision", "Lighting", "Compositing", "Look development", "Rigging"]
+role: ["CG Supervision", "Lighting", "Compositing", "Look Development", "Rigging"]
 videos:
   - src: "https://www.youtube-nocookie.com/embed/AZC7eNOHCM8?feature=oembed&rel=0"
     caption: "Shapes, the full short"

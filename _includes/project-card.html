@@ -1,12 +1,5 @@
-{% assign p = include.project %}
-<a class="project-card" href="{{ p.url }}">
-    <span class="project-card-media">
-        <img src="{{ p.cover }}" alt="" width="1600" height="900" loading="lazy">
-        {% if p.loop %}<video class="card-loop" muted loop playsinline preload="auto" aria-hidden="true" data-src="{{ p.loop }}?v={{ site.time | date: '%s' }}"></video>{% endif %}
-        {% if p.videos and p.videos.size > 0 %}<span class="watch-badge"><span class="play-circle" aria-hidden="true"></span>Watch</span>{% endif %}
-        <span class="project-card-text">
-            <span class="project-card-title">{{ p.title }}</span>
-            <span class="project-card-meta">{{ p.meta }}</span>
-        </span>
-    </span>
+{% assign p = include.project %}{% assign slug = p.slug %}
+<a class="piece" style="--thread:{{ site.data.projects[slug].thread | default: '#2EC4E8' }}" href="{{ p.url }}">
+    <span class="weave"><video src="{{ p.loop }}?v={{ site.time | date: '%s' }}" poster="{{ p.cover }}" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+    <span class="cap"><span class="name">{{ p.title }}</span><span class="client">{{ p.meta }}</span></span>
 </a>

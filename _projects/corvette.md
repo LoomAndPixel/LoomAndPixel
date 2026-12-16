@@ -7,7 +7,7 @@ cover: /assets/work/corvette-ignition.webp
 loop: /assets/video/corvette.mp4
 share_image: /assets/work/corvette-share.jpg
 artstation: https://www.kurtbernardin.com/projects/V2PPPR
-role: ["Interactive 3D content", "Rigging", "Animation", "Technical visualization"]
+role: ["Lighting", "Look Development", "Compositing", "Rigging", "FX", "Rendering", "CAD Cleanup", "UV Mapping"]
 videos:
   - src: "https://player.vimeo.com/video/1231927533?app_id=122963&dnt=1"
     caption: "2027 Grand Sport interactive UI"

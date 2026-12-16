@@ -399,6 +399,7 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 .video-frame { position: relative; aspect-ratio: var(--ratio, 16 / 9); background: var(--panel); }
 .video-frame { overflow: hidden; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-frame video, .project-lead video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
 /* every player is scaled 1% and clipped: some exports carry a white edge row or column, and the player's own
    page can show as a hairline when the frame lands on a fractional pixel */
 .video-frame iframe, .project-lead iframe { transform: scale(1.01); }
@@ -409,7 +410,7 @@ body.home .site-header { position: absolute; top: 0; left: 0; right: 0; }
 /* stills: a grid of even tiles with a few double tiles (picked in project.html so every row is full);
    tiles share one shape (16:9, or the project's stills_ratio) and crop to it; panoramas run full width uncropped */
 .project-gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 16px; padding-bottom: 72px; }
-.project-gallery img { display: block; width: 100%; height: 100%; aspect-ratio: var(--still-ratio, 16 / 9); object-fit: cover; background: var(--panel); }
+.project-gallery img, .project-gallery .still-loop { display: block; width: 100%; height: 100%; aspect-ratio: var(--still-ratio, 16 / 9); object-fit: cover; background: var(--panel); }
 .project-gallery .still-double { grid-column: 1 / span 2; grid-row: span 2; aspect-ratio: auto; }
 .project-gallery .still-right { grid-column: 3 / span 2; }
 .project-gallery .still-wide { grid-column: 1 / -1; aspect-ratio: auto; height: auto; }

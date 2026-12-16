@@ -7,7 +7,8 @@ layout: default
 {% if next_i >= projects.size %}{% assign next_i = 0 %}{% endif %}
 {% assign next = projects[next_i] %}
 
-<article class="project">
+{% assign slug = page.slug %}{% assign extra = site.data.projects[slug] %}
+<article class="project" style="--thread: {{ extra.thread | default: '#2EC4E8' }}">
     <header class="project-head wrap">
         <a class="back-link" href="/#work">← Back to work</a>
         <p class="label">{{ page.client }}</p>
@@ -18,7 +19,8 @@ layout: default
     {% if page.videos and page.videos.size > 0 %}
     {% assign first = page.videos[0] %}
     <section class="project-lead" style="background-image: url('{{ page.cover }}')" aria-label="{{ first.caption | default: page.title | escape }}">
-        <iframe src="{{ first.src }}" title="{{ first.caption | default: page.title | escape }}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        {% if first.file %}<video src="{{ first.file }}" poster="{{ first.poster | default: page.cover }}" controls playsinline preload="none"></video>
+        {% else %}<iframe src="{{ first.src }}" title="{{ first.caption | default: page.title | escape }}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>{% endif %}
     </section>
     {% if first.caption %}<p class="project-lead-caption wrap">{{ first.caption }}</p>{% endif %}
     {% else %}
@@ -28,58 +30,30 @@ layout: default
     <div class="project-body wrap">
         <dl class="project-facts">
             <div><dt>{{ page.client_label | default: 'Client' }}</dt><dd>{{ page.client }}</dd></div>
-            {% if page.partner %}<div><dt>General Partner</dt><dd>{{ page.partner }}</dd></div>{% endif %}
-            <div><dt>Role</dt><dd>{{ page.role | join: ' · ' }}</dd></div>
+            {% if page.partner %}<div><dt>In collaboration with</dt><dd>{{ page.partner | replace: 'Bully!', 'bully! entertainment' }}</dd></div>
+            {% elsif extra.studio %}<div><dt>In collaboration with</dt><dd>{{ extra.studio }}</dd></div>{% endif %}
+            {% if page.role %}<div><dt>Role</dt><dd>{{ page.role | join: ' · ' }}</dd></div>{% endif %}
             {% if page.tools %}<div><dt>Tools</dt><dd>{{ page.tools }}</dd></div>{% endif %}
             {% if page.award %}<div><dt>Recognition</dt><dd>{{ page.award }}</dd></div>{% endif %}
         </dl>
         <div class="project-text">{{ content }}</div>
     </div>
 
-    {% if page.videos and page.videos.size > 1 %}
-    <section class="project-videos wrap" aria-label="More videos">
-        {% for v in page.videos offset: 1 %}
-        <figure class="video"{% if v.ratio %} style="--ratio: {{ v.ratio }}"{% endif %}>
-            <div class="video-frame">
-                <iframe src="{{ v.src }}" title="{{ v.caption | escape }}" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-            <figcaption>{{ v.caption }}</figcaption>
-        </figure>
-        {% endfor %}
-    </section>
-    {% endif %}
+    {% comment %} supporting videos and stills as one collage, written by dev/collage.py (rerun it after changing a project's media) {% endcomment %}
+    {% assign collage_file = "collage/" | append: slug | append: ".html" %}
+    {% include {{ collage_file }} %}
 
-    {% comment %}
-      stills: a 4-column grid in which some take a double tile (2x2). The double count is the still count mod 4,
-      which always fills the last row. Doubles are spread out and alternate left and right. An image given as
-      { src: ..., wide: true } (a panorama) runs full width at its own shape after the grid.
-    {% endcomment %}
-    {% if page.images and page.images.size > 0 %}
-    {% assign stills = "" | split: "" %}{% assign wides = "" | split: "" %}
-    {% for item in page.images %}{% if item.wide %}{% assign wides = wides | push: item.src %}{% else %}{% assign stills = stills | push: item %}{% endif %}{% endfor %}
-    {% assign n = stills.size %}{% assign doubles = n | modulo: 4 %}{% assign k = 0 %}
-    <section class="project-gallery wrap{% if n == 1 %} project-gallery-single{% endif %}" aria-label="Stills"{% if page.stills_ratio %} style="--still-ratio: {{ page.stills_ratio }}"{% endif %}>
-        {% for src in stills %}
-        {% assign i = forloop.index0 %}{% assign slot = i | times: doubles | modulo: n %}
-        {% if n > 1 and doubles > 0 and slot < doubles %}{% assign side = k | modulo: 2 %}{% assign k = k | plus: 1 %}
-        <img class="still-double{% if side == 1 %} still-right{% endif %}" src="{{ src }}" alt="{{ page.title | escape }}, still {{ forloop.index }}" loading="lazy">
-        {% else %}
-        <img src="{{ src }}" alt="{{ page.title | escape }}, still {{ forloop.index }}" loading="lazy">
-        {% endif %}
-        {% endfor %}
-        {% for src in wides %}
-        <img class="still-wide" src="{{ src }}" alt="{{ page.title | escape }}, panorama" loading="lazy">
-        {% endfor %}
-    </section>
-    {% endif %}
-
-    <footer class="project-foot wrap">
-        <a class="text-link" href="{{ page.artstation }}" target="_blank" rel="noopener">See the full project on ArtStation →</a>
-        {% if next and next.url != page.url %}
-        <a class="next-project" href="{{ next.url }}">
-            <span class="label">Next project</span>
-            <span class="next-title">{{ next.title }} →</span>
-        </a>
-        {% endif %}
-    </footer>
+    <nav class="more" aria-label="More projects">
+        <h2>More projects</h2>
+        <div>
+            {% for step in (1..3) %}
+            {% assign j = i | plus: step | modulo: projects.size %}
+            {% assign q = projects[j] %}
+            <a class="more-card" style="--thread:{{ site.data.projects[q.slug].thread | default: '#2EC4E8' }}" href="{{ q.url }}">
+                <video src="{{ q.loop }}" poster="{{ q.cover }}" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <span class="more-cap"><span class="more-name">{{ q.title }}</span><span class="more-client">{{ q.meta }}</span></span>
+            </a>
+            {% endfor %}
+        </div>
+    </nav>
 </article>

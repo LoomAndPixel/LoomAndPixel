@@ -1,23 +1,7 @@
-<!-- Full-bleed opening panel: a silent loop of shots from the work behind the logo.
-     main.js picks the 1080p or 720p file and skips the video for reduced motion or data saver (poster only). -->
-<section class="hero">
+<section class="home-hero">
     <video class="hero-video" muted loop playsinline preload="none" aria-hidden="true"
         poster="/assets/video/hero-poster.webp?v={{ site.time | date: '%s' }}"
         data-src="/assets/video/hero.mp4?v={{ site.time | date: '%s' }}" data-src-small="/assets/video/hero-720.mp4?v={{ site.time | date: '%s' }}"></video>
-    <div class="hero-inner">
-        <h1 class="hero-logo">
-            <span class="visually-hidden">Loom &amp; Pixel</span>
-            {% include brand/logo-horizontal.svg %}
-        </h1>
-        <script src="/assets/js/logo-draw.js?v={{ site.time | date: '%s' }}"></script>
-        <p class="hero-tagline">Stories with texture.</p>
-        <p class="hero-statement">An independent creative studio making cinematic 3D, VFX, and design for brands, studios, and stages.</p>
-    </div>
+    <h1><span class="word">Stories</span> <span class="word">with</span> <span class="word">texture.</span></h1>
     <button class="hero-pause" type="button" aria-label="Pause background video" hidden></button>
-    <p class="hero-place">Los Angeles</p>
-</section>
-
-<section class="intro wrap">
-    <p class="label">The studio</p>
-    <p class="intro-text">We make things that move, things that feel, and things that spark curiosity. We tell stories. Sometimes loud. Sometimes quiet.</p>
 </section>

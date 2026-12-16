@@ -5,27 +5,21 @@ body_class: home
 ---
 {% include hero.html %}
 
-<section class="section" id="work">
-    <div class="wrap">
-        <div class="section-head">
-            <div>
-                <p class="label">01 · Selected work</p>
-                <h2 class="section-title">Work</h2>
-            </div>
-        </div>
-    </div>
-    <div class="work-grid">
-        {% assign projects = site.projects | sort: 'order' %}
-        {% for project in projects limit: 4 %}
-            {% include project-card.html project=project %}
-        {% endfor %}
-    </div>
+<div class="work" id="work">
+    {% assign projects = site.projects | sort: 'order' %}
+    {% for project in projects %}
+        {% include project-card.html project=project %}
+    {% endfor %}
+</div>
+
+<section class="statement">
+    <p><span>We make things that move, things that feel, and things that spark curiosity.</span> <span>We tell stories. Sometimes loud. Sometimes quiet.</span></p>
 </section>
+
+<div class="strip" aria-hidden="true"><video src="/assets/video/hero.mp4?v={{ site.time | date: '%s' }}#t=8" poster="/assets/video/hero-poster.webp" muted loop playsinline preload="none"></video></div>
 
 {% include capabilities.html %}
 
 {% include clients.html %}
-
-
 
 {% include contact.html %}

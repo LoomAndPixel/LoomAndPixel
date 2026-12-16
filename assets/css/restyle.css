@@ -1,0 +1,167 @@
+/* Restyle (Dec 2026): loaded after style.css. Home page rules are scoped to .home; the rest apply to every page. */
+:root{--edge:clamp(18px,3.4vw,56px)}
+.project-head.wrap,.project-body.wrap,.project-foot.wrap,.project-lead-caption.wrap{max-width:2200px;padding-left:var(--edge);padding-right:var(--edge)}
+.project-head{padding-top:clamp(20px,3vw,44px);padding-bottom:28px;gap:10px}
+.back-link,.project-head .label{text-transform:none;letter-spacing:0;font-size:17px;font-weight:500}
+.project-head .label{color:var(--thread);margin-top:14px}
+.project-head .page-title{font-weight:500;font-size:clamp(44px,7vw,120px);line-height:1;letter-spacing:-.025em}
+.project-lead-caption,.video figcaption{text-transform:none;letter-spacing:0;font-size:16px;font-weight:500;color:var(--soft)}
+.project .project-lead,.project .project-videos .video{--media-w:min(100% - 20px,2200px,82svh * 16 / 9)}
+.project-facts dt{text-transform:none;letter-spacing:0;font-size:16px;color:var(--thread);margin-bottom:2px}
+.project-text{color:var(--fg)}
+.project-videos{gap:28px;padding-bottom:40px}
+.project-body{padding-top:40px;padding-bottom:48px}
+.project .project-gallery.wrap{max-width:2220px;padding:0 10px 10px;gap:10px}
+.project-foot.wrap{display:flex;flex-direction:column;align-items:stretch;gap:24px;max-width:none;padding:12px 0 0}
+.project-foot .text-link{padding:0 var(--edge);align-self:flex-start;text-transform:none;letter-spacing:0;font-size:17px;font-weight:500}
+
+.more{color:#EDEDED;padding:18px 10px 14px}
+.more h2{max-width:2200px;margin:0 auto 12px;padding:0 10px;font-weight:500;font-size:clamp(22px,2vw,32px);line-height:1.2}
+.more>div{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:2200px;margin:0 auto}
+@media (max-width:760px){.more>div{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.more-card video{transition:none}}
+
+/* same rules as the homepage header in template.html */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:26px var(--edge);font:300 18px/1.6 var(--font)}
+.bar .logo{width:clamp(170px,17vw,260px)}
+.bar .logo svg{display:block;width:100%;height:auto;color:#EDEDED}
+.bar nav{display:flex;gap:clamp(14px,2.6vw,40px);font-weight:500;font-size:16px}
+.bar a{text-decoration:none;color:#EDEDED}
+@media (max-width:760px){.bar{flex-direction:column;gap:12px}.bar nav{font-size:14px}}
+
+/* every other page: same headings, edges and sentence case as the homepage */
+main h1,main h2,main h3{font-weight:500;letter-spacing:-.015em}
+main .page-title{font-size:clamp(44px,7vw,120px);line-height:1;letter-spacing:-.025em}
+main .label{text-transform:none;letter-spacing:0;font-size:17px;font-weight:500}
+main .wrap{max-width:2200px;padding-left:var(--edge);padding-right:var(--edge)}
+
+.bar nav a{border-bottom:1px solid transparent;padding-bottom:4px;transition:border-color .25s}
+.bar nav a:hover{border-bottom-color:#2EC4E8}
+
+/* the one-line studio statement under a page title runs the full width instead of wrapping early */
+main .page-head .prose{max-width:none}
+
+/* contact page: heading, details and form share one centered column instead of sitting at opposite edges */
+main .page-head.wrap:has(+ .contact-page),main .contact-page.wrap{max-width:1480px;margin-inline:auto}
+main .contact-page{grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(48px,6vw,112px)}
+@media (max-width:1100px){main .contact-page{grid-template-columns:1fr}}
+
+/* stills as a collage */
+.project .project-gallery.wrap:has(.crow){display:flex;flex-direction:column;gap:10px}
+.crow{display:flex;gap:10px;width:100%}
+.cell{display:flex;flex-direction:column;gap:10px;flex-basis:0;min-width:0;min-height:0}
+.project .cell img,.project .cell .still-loop{flex:1 1 0;width:100%;height:0;min-height:0;aspect-ratio:auto;object-fit:cover}
+@media (max-width:760px){.crow{flex-direction:column;aspect-ratio:auto!important}.cell{flex-basis:auto}.project .cell img,.project .cell .still-loop{flex:none;height:auto;aspect-ratio:16/9}}
+
+/* the caption and text block under the opening video line up with its edges */
+.project{--media-w:min(100% - 20px,2200px,82svh * 16 / 9)}
+.project .project-body.wrap,.project .project-lead-caption.wrap{width:var(--media-w);max-width:none;margin-inline:auto;padding-left:0;padding-right:0}
+
+/* stills that must never be cropped (text, or a subject that fills the frame): shown whole */
+.project .cell [data-whole]{object-fit:contain;background:none}
+@media (max-width:760px){.project .cell [data-whole]{aspect-ratio:auto}}
+
+/* videos inside the collage */
+.cell.film .video{margin:0;width:100%;gap:8px}
+.cell.film{justify-content:flex-start}
+@media (max-width:760px){.cell.film{order:-1}}
+
+/* "More projects" tiles: same look and hover as the homepage tiles */
+.more-card{position:relative;display:block;min-width:0;overflow:hidden;color:#EDEDED;text-decoration:none}
+.more-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#161618;transition:transform .6s cubic-bezier(.25,1,.5,1)}
+.more-card::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
+.more-card::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(8,8,9,0);transition:background-color .5s;pointer-events:none}
+.more-card:hover::before,.more-card:focus-visible::before{background:rgba(8,8,9,.22)}
+.more-card:hover video{transform:scale(1.03)}
+.more-cap{position:absolute;z-index:2;left:20px;right:20px;bottom:15px}
+.more-name{display:block;font-weight:500;font-size:clamp(19px,1.7vw,27px);line-height:1.15}
+.more-client{display:block;font-size:15px;font-weight:500;color:var(--thread)}
+@media (hover:hover){
+  .more-name,.more-client{transition:translate .55s cubic-bezier(.25,1,.5,1),opacity .4s,color .25s}
+  .more-name{translate:0 24px}
+  .more-client{opacity:0;translate:0 14px}
+  .more-card:hover .more-name,.more-card:focus-visible .more-name{translate:0 0}
+  .more-card:hover .more-client,.more-card:focus-visible .more-client{opacity:1;translate:0 0;transition-delay:.06s}
+}
+
+/* ---------- header (every page); on the home page it floats over the hero ---------- */
+.bar nav a{font-weight:500}
+.bar-home{position:absolute;z-index:3;inset:0 0 auto;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.bar-home nav{text-shadow:0 1px 8px #000}
+.logo-intro .hero-logo .lp-logo{opacity:0}
+.bar a[aria-current="page"]{border-bottom-color:#2EC4E8}
+
+/* ---------- home ---------- */
+.home h1,.home h2,.home h3{font-weight:500}
+.home-hero{position:relative;height:min(90svh,1000px);min-height:460px;background:#161618;overflow:hidden}
+.home-hero .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home-hero h1{position:absolute;z-index:2;left:var(--edge);bottom:clamp(24px,4vw,52px);font-size:clamp(48px,9vw,156px);line-height:.95;letter-spacing:-.025em;text-shadow:0 2px 40px rgba(0,0,0,.55)}
+.home-hero .hero-pause{position:absolute;left:auto;top:auto;z-index:2;right:var(--edge);bottom:clamp(24px,4vw,52px)}
+.home-hero h1 .word{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+  .home-hero h1 .word{animation:word-rise .6s cubic-bezier(.2,.8,.2,1) .9s backwards}
+  .home-hero h1 .word:nth-child(2){animation-delay:1.05s}
+  .home-hero h1 .word:nth-child(3){animation-delay:1.2s}
+}
+@keyframes word-rise{from{opacity:0;translate:0 .45em}}
+
+.work{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;max-width:2200px;margin:0 auto;padding:10px}
+.piece{position:relative;display:block;min-width:0;overflow:hidden;text-decoration:none;color:#EDEDED;grid-column:span 4;height:clamp(230px,23vw,440px)}
+.piece:nth-child(1){grid-column:span 7}
+.piece:nth-child(2){grid-column:span 5}
+.piece:nth-child(n+6){grid-column:span 6}
+@media (min-width:1800px){
+  .piece{height:clamp(300px,19vw,430px)}
+  .piece:nth-child(1){grid-column:span 5}
+  .piece:nth-child(2){grid-column:span 3}
+  .piece:nth-child(3){grid-column:span 4}
+  .piece:nth-child(n+4){grid-column:span 3}
+}
+.weave{display:block;position:relative;overflow:hidden;background:#161618;height:100%}
+.weave video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.25,1,.5,1);user-select:none;-webkit-user-drag:none}
+.piece:hover .weave video{transform:scale(1.03)}
+.piece::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none}
+.piece::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:rgba(8,8,9,0);transition:background-color .5s}
+.piece:hover::before,.piece:focus-visible::before{background:rgba(8,8,9,.22)}
+.cap{position:absolute;z-index:2;left:20px;right:20px;bottom:15px}
+.name{display:block;font-weight:500;font-size:clamp(19px,1.7vw,27px);line-height:1.15}
+.client{display:block;color:var(--thread);font-weight:500;font-size:15px}
+@media (hover:hover){
+  .name,.client{transition:translate .55s cubic-bezier(.25,1,.5,1),opacity .4s,color .25s}
+  .name{translate:0 24px}
+  .client{opacity:0;translate:0 14px}
+  .piece:hover .name,.piece:focus-visible .name{translate:0 0}
+  .piece:hover .client,.piece:focus-visible .client{opacity:1;translate:0 0;transition-delay:.06s}
+}
+.work-index{padding-top:10px}
+@media (max-width:760px){.work .piece{grid-column:1/-1;height:auto;aspect-ratio:16/10}}
+
+.statement{padding:clamp(36px,4vw,64px) var(--edge)}
+.statement p{max-width:2088px;margin:0 auto;font-weight:500;font-size:clamp(26px,2.95vw,64px);line-height:1.2;letter-spacing:-.02em}
+.statement span{display:block}
+.strip{height:clamp(220px,36svh,440px);overflow:hidden}
+.strip video{display:block;width:100%;height:100%;object-fit:cover}
+.caps,.clients{max-width:2200px;margin-inline:auto}
+.caps{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(40px,6vw,96px) var(--edge);padding:clamp(36px,4vw,64px) var(--edge) clamp(48px,5vw,88px)}
+.caps h3{font-weight:500;font-size:clamp(28px,3.6vw,58px);line-height:1.08;letter-spacing:-.015em;margin-bottom:14px}
+.caps p{color:var(--soft);max-width:30em;font-size:18px}
+.clients{padding:clamp(48px,5vw,88px) var(--edge);background:#19191C;box-shadow:0 0 0 100vmax #19191C;clip-path:inset(0 -100vmax)}
+.clients h2{font-weight:500;font-size:clamp(30px,4vw,64px);line-height:1.1;letter-spacing:-.015em}
+.clients ul{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:44px 28px;align-items:center}
+.clients img{display:block;margin:auto;max-width:150px;max-height:66px;width:100%;object-fit:contain;filter:brightness(0) invert(.85);transition:filter .4s,transform .4s}
+.clients li:hover img{filter:none;transform:scale(1.15)}
+@media (max-width:760px){.caps{grid-template-columns:1fr}.clients ul{grid-template-columns:repeat(3,1fr)}}
+@media (prefers-reduced-motion:reduce){.clients img{transition:none}}
+
+/* sections slide up into place once (main.js adds .rise, then .in) */
+.rise{opacity:0;translate:0 56px;transition:opacity .6s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+.rise.in{opacity:1;translate:0 0}
+
+/* ---------- contact block (home, /work/) and footer ---------- */
+.contact{max-width:1480px;margin-inline:auto;padding:clamp(56px,6vw,104px) var(--edge) clamp(64px,7vw,120px);background:none;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:clamp(48px,6vw,112px)}
+.contact .label{color:var(--muted)}
+.contact-title{font-weight:500;font-size:clamp(34px,4vw,64px);line-height:1.1;letter-spacing:-.015em}
+.contact-lead{font-size:18px;color:var(--soft)}
+.contact-page{padding-top:8px}
+@media (max-width:1100px){.contact{grid-template-columns:1fr}}
+.site-footer{padding-left:var(--edge);padding-right:var(--edge);max-width:2200px;margin-inline:auto}

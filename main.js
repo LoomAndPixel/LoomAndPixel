@@ -288,3 +288,32 @@ if (backToTop) {
     startX = null;
   });
 })();
+
+// ==========================================================================
+// HOME + WORK PAGE: sections slide up once as they arrive; tile, strip and "More projects" videos
+// load and play only near the screen (and on hover for the More tiles). Reduced motion keeps posters.
+// ==========================================================================
+(function () {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('IntersectionObserver' in window)) return;
+  const rise = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      e.target.style.transitionDelay = i * 90 + 'ms';
+      e.target.classList.add('in');
+      rise.unobserve(e.target);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.piece, .statement p, .caps > div, .clients, .home .contact').forEach((el) => {
+    el.classList.add('rise');
+    rise.observe(el);
+  });
+  const play = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+  }), { rootMargin: '120px' });
+  document.querySelectorAll('.piece video, .strip video').forEach((v) => play.observe(v));
+  document.querySelectorAll('.more-card').forEach((c) => {
+    const v = c.querySelector('video');
+    ['mouseenter', 'focus'].forEach((t) => c.addEventListener(t, () => v.play().catch(() => {})));
+    ['mouseleave', 'blur'].forEach((t) => c.addEventListener(t, () => v.pause()));
+  });
+})();

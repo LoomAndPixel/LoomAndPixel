@@ -7,7 +7,7 @@ cover: /assets/work/blue-ring.webp
 loop: /assets/video/blue-ring.mp4
 share_image: /assets/work/blue-ring-share.jpg
 artstation: https://www.kurtbernardin.com/projects/Bk2Oy6
-role: ["Lighting", "Rendering", "Compositing", "Look development", "Texturing &amp; shading", "Rigging"]
+role: ["Lighting", "Look Development", "Compositing", "Rigging", "FX", "Rendering", "Environment Assembly", "CAD Cleanup", "UV Mapping"]
 tools: "Maya · Unreal Engine · NukeX"
 videos:
   - src: "https://player.vimeo.com/video/1233461501?app_id=122963&dnt=1"
@@ -30,4 +30,4 @@ description: "Blue Ring is Blue Origin’s spacecraft platform for hosting, movi
 
 The project coincided with the first flight of New Glenn on January 16, 2025. That mission carried the Blue Ring Pathfinder, a flight computer, communications array, and power system mounted to the rocket’s second stage. It reached orbit and sent data back to the ground, the first test in space of the systems Blue Ring is built around.
 
-The work covered compositing, lighting, and rendering of every shot, plus look development, texturing, shading, rigging, and UVs for all assets.
+The work covered lighting, look development, compositing, rigging, FX, rendering, environment assembly, CAD cleanup, and UV mapping.

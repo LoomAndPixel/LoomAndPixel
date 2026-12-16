@@ -1,0 +1,9 @@
+# Per-project extras for the restyled pages (kept out of the project files, which sync_projects.py rewrites).
+# thread: accent color on the project page and card; studio: the "In collaboration with" credit.
+shapes: { thread: "#f58be0" }
+corvette: { thread: "#ffa630", studio: "The Unicorns" }
+blue-ring: { thread: "#6fa8ff" }
+swan-lake: { thread: "#d9e46a" }
+trex-vision-pro: { thread: "#8fbf6a", studio: "bully! entertainment" }
+built-minions: { thread: "#ffd93b", studio: "bully! entertainment" }
+pwc-gartner: { thread: "#ff6a3d", studio: "bully! entertainment" }

@@ -1,12 +1,7 @@
-<header class="site-header">
-    <a href="/" class="header-mark" aria-label="Loom & Pixel home">
-        {% include brand/amp.svg %}
-    </a>
-    <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav">
-        <span class="menu-toggle-lines" aria-hidden="true"></span>
-        <span class="menu-toggle-text">Menu</span>
-    </button>
-    <nav class="site-nav" id="siteNav" aria-label="Main">
+<header class="bar{% if page.body_class == 'home' %} bar-home{% endif %}">
+    <a href="/" class="logo{% if page.body_class == 'home' %} hero-logo{% endif %}" aria-label="Loom &amp; Pixel home">{% include brand/logo-horizontal.svg %}</a>
+    {% if page.body_class == 'home' %}<script src="/assets/js/logo-draw.js?v={{ site.time | date: '%s' }}"></script>{% endif %}
+    <nav id="siteNav" aria-label="Main">
         {% assign here = page.url %}
         <a href="/#work"{% if here contains '/work/' %} aria-current="page"{% endif %}>Work</a>
         <a href="/studio/"{% if here == '/studio/' %} aria-current="page"{% endif %}>Studio</a>

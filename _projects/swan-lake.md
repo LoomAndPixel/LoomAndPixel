@@ -9,7 +9,7 @@ cover: /assets/work/swan-lake.webp
 loop: /assets/video/swan-lake.mp4
 share_image: /assets/work/swan-lake-share.jpg
 artstation: https://www.kurtbernardin.com/projects/nJ595o
-role: ["Real-time stage visuals", "Unreal Engine", "Virtual production"]
+role: ["Real-Time Stage Visuals", "Unreal Engine", "Virtual Production"]
 award: "2026 American Advertising Awards: Best in Show ADDY and Gold, Single Installation"
 videos:
   - src: "https://player.vimeo.com/video/1116794356?app_id=122963&dnt=1"
