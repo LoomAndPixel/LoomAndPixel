@@ -3,10 +3,8 @@
     <div class="contact-info">
         <{{ tag }} class="contact-title">Building something bold?</{{ tag }}>
         <p class="contact-lead"><span>Have a project in mind or a collaboration to discuss?</span> <span>Reach out and let's make something compelling.</span></p>
-        <div class="contact-detail">
-            <p class="label">Email</p>
-            <a href="mailto:Hello@LoomAndPixel.com?subject=Inquiry" class="contact-email">Hello@LoomAndPixel.com</a>
-        </div>
+        <a href="mailto:Hello@LoomAndPixel.com?subject=Inquiry" class="contact-email">Hello@LoomAndPixel.com</a>
+        {% if include.details %}
         <div class="contact-detail">
             <p class="label">Studio</p>
             <p class="contact-lead">Los Angeles, California</p>
@@ -19,6 +17,7 @@
             <p class="label">Artists</p>
             <p class="contact-lead">Freelance artists, see <a href="/collaborate/">Collaborate</a>.</p>
         </div>
+        {% endif %}
     </div>
     {% include contact-form.html %}
 </section>
