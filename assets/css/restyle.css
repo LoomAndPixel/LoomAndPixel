@@ -167,3 +167,6 @@ main .contact.wrap{max-width:1480px;margin-inline:auto}
 .contact-page{padding-top:8px}
 @media (max-width:1100px){.contact{grid-template-columns:1fr}}
 .site-footer{padding-left:var(--edge);padding-right:var(--edge);max-width:2200px;margin-inline:auto}
+
+/* Contact page: a taller message box */
+.contact-page .form-group textarea{height:240px}
