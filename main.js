@@ -322,3 +322,27 @@ if (backToTop) {
     ['mouseleave', 'blur'].forEach((t) => c.addEventListener(t, () => v.pause()));
   });
 })();
+
+// ==========================================================================
+// CLIENT LOGOS: each grows a little as the pointer gets close. Color stays on hover (CSS).
+// ==========================================================================
+(function () {
+  const logos = document.querySelectorAll('.clients img');
+  if (!logos.length || !window.matchMedia('(hover: hover)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const reach = 200; // px from a logo's center where it starts to grow
+  const most = 0.15; // extra size with the pointer on the center
+  let x = -1e4, y = -1e4, queued = false;
+  const update = () => {
+    queued = false;
+    logos.forEach((img) => {
+      const r = img.getBoundingClientRect();
+      const near = Math.max(0, 1 - Math.hypot(x - r.left - r.width / 2, y - r.top - r.height / 2) / reach);
+      img.style.scale = 1 + most * near * near * (3 - 2 * near); // eased at both ends
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; queue(); }, { passive: true });
+  window.addEventListener('scroll', queue, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { x = y = -1e4; queue(); });
+})();
