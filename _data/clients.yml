@@ -1,32 +1,32 @@
-- logo: Microsoft_logo_2012.svg
+- logo: Microsoft_logo_dark.svg
   alt: Microsoft
 - logo: PwC_logo_light.svg
   alt: PwC
-- logo: Confluent_logo.svg
+- logo: Confluent_logo_dark.svg
   alt: Confluent
 - logo: Lumen_logo_02.svg
   alt: Lumen
-- logo: Disney_logo.svg
+- logo: Disney_logo_dark.svg
   alt: Disney
-- logo: Netflix_logo_2015.svg
+- logo: Netflix_logo_color.svg
   alt: Netflix
-- logo: Xbox_logo.svg
+- logo: Xbox_logo_dark.svg
   alt: Xbox
-- logo: PBS_logo_2019_cutout.svg
+- logo: PBS_logo_dark.svg
   alt: PBS
 - logo: Corvette_logo_white_vertical.svg
   alt: Corvette
 - logo: RocketLab_logo_light.svg
   alt: Rocket Lab
-- logo: LockheedMartin_logo.svg
+- logo: LockheedMartin_logo_dark.svg
   alt: Lockheed Martin
-- logo: BlueOrigin_logo.svg
+- logo: BlueOrigin_logo_dark.svg
   alt: Blue Origin
 - logo: Stratolaunch_logo_light.svg
   alt: Stratolaunch
 - logo: MIFTIFusion_logo_light.svg
   alt: MIFTI Fusion
-- logo: PFL_logo.svg
+- logo: PFL_logo_dark.svg
   alt: PFL
 - logo: NeonGlobal_logo.svg
   alt: Neon Global
